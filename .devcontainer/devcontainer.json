@@ -45,8 +45,8 @@
     },
     // A lock left by the previous container would make Chrome refuse the profile.
     "postStartCommand": "rm -f /home/ubuntu/.config/google-chrome/Singleton*; start-xrdp",
-    // The image ships a released VCST; replace it with this checkout, installed in editable mode.
-    "postCreateCommand": "pip install -e . && fpga-env-check || true",
+    // Installs this checkout in editable mode and enables the pre-commit hook, see post-create.sh.
+    "postCreateCommand": "sh .devcontainer/post-create.sh",
     "customizations": {
         "vscode": {
             "extensions": [
