@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # The actions in the workflows are pinned to commit SHAs, which Dependabot updates along with the version in the comment
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # A release is proposed a week after it appears, so a compromised release is more likely to be pulled first
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+  # The pinned tools that build the files published on PyPI (build-requirements.in)
+  - package-ecosystem: pip
+    directory: /.github
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      build-tools:
+        patterns: ["*"]

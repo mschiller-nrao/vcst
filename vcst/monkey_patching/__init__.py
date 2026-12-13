@@ -1,3 +1,1 @@
-from . import rivierapro
-from . import modelsim
-from . import ghdl
+from . import environment, rivierapro, vsim  # noqa: F401
